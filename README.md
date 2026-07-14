@@ -1,4 +1,4 @@
-RE# FabrIq
+# FabrIq
 
 FabrIq is a concept-first software development environment for designing systems through models, conversations, and visual relationships while AI handles most implementation work.
 
