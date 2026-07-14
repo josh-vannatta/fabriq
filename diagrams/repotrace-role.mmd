@@ -1,0 +1,27 @@
+%%{init: {"theme": "base"}}%%
+flowchart LR
+    FABRIQ[FabrIq Concept Model]
+    PLAN[FabrIq Implementation Plan]
+
+    subgraph RepoTrace
+        INTENT[Repository Intent]
+        CONTEXT[Relevant Context]
+        EVIDENCE[Implementation Evidence]
+        RECON[Repository Reconciliation]
+    end
+
+    REPO[Repository]
+    AGENT[Coding Agent]
+
+    FABRIQ --> PLAN
+    PLAN --> CONTEXT
+    INTENT --> CONTEXT
+    EVIDENCE --> CONTEXT
+
+    CONTEXT --> AGENT
+    AGENT --> REPO
+
+    REPO --> RECON
+    EVIDENCE --> RECON
+    INTENT --> RECON
+    RECON --> FABRIQ

@@ -1,0 +1,42 @@
+%%{init: {"theme": "base"}}%%
+flowchart TD
+    IDEA["User idea:
+    Add shared task lists"]
+
+    MODEL["Concept model:
+    Collaborator
+    Invitation
+    Membership"]
+
+    RULES["Invariants:
+    Only owners invite
+    No duplicate members"]
+
+    CONTRACTS["Contracts:
+    Invite API
+    Invitation event
+    Membership schema"]
+
+    PLAN["Implementation plan:
+    Add endpoint
+    Add handler
+    Add storage
+    Add tests"]
+
+    CODE["Implementation:
+    Todo API
+    Collaboration service
+    Tests"]
+
+    CHECK["Reconciliation:
+    Contracts implemented?
+    Invariants tested?
+    Intent still aligned?"]
+
+    IDEA --> MODEL
+    MODEL --> RULES
+    RULES --> CONTRACTS
+    CONTRACTS --> PLAN
+    PLAN --> CODE
+    CODE --> CHECK
+    CHECK -. findings .-> MODEL

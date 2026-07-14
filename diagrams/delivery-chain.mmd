@@ -1,0 +1,19 @@
+%%{init: {"theme": "base"}}%%
+flowchart LR
+    PURPOSE[Purpose]
+    CAP[Capability]
+    CONCEPT[Domain Concepts]
+    BEHAVIOR[Behaviors and Invariants]
+    CONTRACT[Contracts]
+    PLAN[Implementation Plan]
+    CODE[Code and Tests]
+    EVIDENCE[Evidence]
+
+    PURPOSE --> CAP
+    CAP --> CONCEPT
+    CONCEPT --> BEHAVIOR
+    BEHAVIOR --> CONTRACT
+    CONTRACT --> PLAN
+    PLAN --> CODE
+    CODE --> EVIDENCE
+    EVIDENCE -. reconciliation .-> BEHAVIOR

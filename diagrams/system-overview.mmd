@@ -1,0 +1,38 @@
+%%{init: {"theme": "base"}}%%
+flowchart LR
+    User[Designer / Developer]
+    AI[Design AI]
+
+    subgraph FabrIq
+        CM[Concept Model]
+        VIS[Visual Explorer]
+        CT[Contract Service]
+        PLAN[Implementation Planning]
+        ORCH[Agent Orchestration]
+        REC[Reconciliation]
+    end
+
+    RT[RepoTrace]
+    AGENT[Coding Agent]
+    REPO[Repositories]
+    VERIFY[Builds and Tests]
+
+    User --> VIS
+    User --> AI
+    AI --> CM
+    VIS --> CM
+
+    CM --> CT
+    CT --> PLAN
+    PLAN --> ORCH
+    ORCH --> AGENT
+    AGENT --> REPO
+
+    RT <--> REPO
+    PLAN --> RT
+    REPO --> VERIFY
+
+    CM --> REC
+    CT --> REC
+    RT --> REC
+    VERIFY --> REC

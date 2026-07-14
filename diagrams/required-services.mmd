@@ -1,0 +1,62 @@
+%%{init: {"theme": "base"}}%%
+flowchart LR
+
+    USER[Designer / Developer]
+
+    subgraph Experience["Design Experience"]
+        CONV[Design Conversation]
+        VIS[Visual Modeling]
+    end
+
+    subgraph Core["Conceptual Core"]
+        WS[Workspace]
+        CM[Concept Model]
+        REV[Revision and Approval]
+        ART[Artifact Registry]
+    end
+
+    subgraph Delivery["Delivery Pipeline"]
+        CONTRACT[Contract]
+        PLAN[Implementation Planning]
+        ORCH[Agent Orchestration]
+        VERIFY[Verification]
+        RECON[Reconciliation]
+    end
+
+    subgraph Repository["Repository Intelligence"]
+        RT[RepoTrace]
+        CODE[Source Repositories]
+    end
+
+    USER --> CONV
+    USER --> VIS
+
+    CONV --> CM
+    VIS --> CM
+
+    WS --> CM
+    WS --> REV
+    WS --> ART
+
+    CM --> REV
+    REV --> CONTRACT
+    CONTRACT --> PLAN
+    PLAN --> ORCH
+    ORCH --> CODE
+
+    PLAN --> RT
+    RT <--> CODE
+
+    CODE --> VERIFY
+    VERIFY --> RECON
+
+    CM --> RECON
+    CONTRACT --> RECON
+    RT --> RECON
+
+    RECON --> REV
+    REV --> ART
+    CONTRACT --> ART
+    PLAN --> ART
+    VERIFY --> ART
+    RECON --> ART
